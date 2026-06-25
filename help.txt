@@ -1,0 +1,9 @@
+cd - chagne direcory
+eg:
+    cd .. 
+    cd [folder-name]
+
+ls - list files
+
+clear - clear terminal
+
