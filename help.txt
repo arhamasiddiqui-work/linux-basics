@@ -6,4 +6,3 @@ eg:
 ls - list files
 
 clear - clear terminal
-
