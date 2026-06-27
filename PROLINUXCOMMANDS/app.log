@@ -1,0 +1,19 @@
+04/02/2006/_13:21:55:   Event node: ALL
+04/02/2006/_13:21:55:   Configured nodes: waltham belmont
+04/02/2006/_13:21:55:  Event 2: NODE_DOWN_GRACEFUL: 
+NODE_DOWN_GRACEFUL,node1,stops cluster services gracefully on node1
+04/02/2006/_13:21:55: -------------------------------------------------------
+04/02/2006/_13:21:55: | Validate NODE_DOWN_GRACEFUL
+04/02/2006/_13:21:55: -------------------------------------------------------
+04/02/2006/_13:21:55:   Event node: waltham
+04/02/2006/_13:21:55:   Configured nodes: waltham belmont
+04/02/2006/_13:21:55:  Event 3: WAIT: WAIT,20
+04/02/2006/_13:21:55:  Event 4: NODE_UP: NODE_UP,node1,starts cluster services on node1
+04/02/2006/_13:21:55: -------------------------------------------------------
+04/02/2006/_13:21:55: | Validate NODE_UP
+04/02/2006/_13:21:55: -------------------------------------------------------
+04/02/2006/_13:21:55:   Event node: waltham
+04/02/2006/_13:21:55:   Configured nodes: waltham belmont
+04/02/2006/_13:21:55: 
+04/02/2006/_14:21:55: 
+04/02/2006/_15:21:55: 

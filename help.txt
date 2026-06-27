@@ -1,8 +1,240 @@
-cd - chagne direcory
+BASIC COMMANDS:
+cd - change direcory
 eg:
-    cd .. 
     cd [folder-name]
+     cd .. 
 
 ls - list files
+ls -l   - tells details about folders/files
+ls -a   -shows all hidden folder and others
 
 clear - clear terminal
+
+mkdir - make directory(folder)
+rmdir - remove directory(folder)
+rm -r dir- remove directory when its not empty.
+
+pwd - in whichfolder we're in
+
+touch [filename] - to make new file
+rm [filename]   - to remove new file
+
+vim [filename] - to make a file
+
+echo 'text' - to print smth on terminal 
+echo 'text' > [filename] - to print smth in file & it also make a new file like touch
+
+cat [filename] - print whats inside a file
+zcat [filename] - prints zip file(largest) contents
+cat /etc/passwd - to see whcih dir were in
+
+head [filename] - prints top 5 code lines
+head -n [lines] [filename] - prints whatever lines we want
+tail [filename] - prints bottom 5 code lines
+tail -f [filename] - waits if there's any changes in the file then prints on terminal for e.g: checking logins coming daily
+
+less [filename] - prints pages in less quantity
+more [filename] - prints pages in more quantity
+
+cp [filename] [foldername] - copy file in a folder
+cp [foldername]/[filename]  [foldername]- copy folders-file in a new folder
+cp -r [foldername] [foldername]- copy folder in a folder
+
+mv [filename] .. - move a file from  a folder
+mv [foldername] [newfoldername] - rename a folder
+
+wc [filename] - counts No.of lines, No.of words & No.of bytes/letter
+
+cut -b [bytes] [filename] - cuts small portion of file if we want
+
+ln -s [PathOfFiles] - create softlink, and softlink will delete if main file is deleted
+ln  [PathOfFiles]  - create hardlink, and hardlink will not delete if main file is deleted
+
+| tee - take I/O, displays on screen aswellas in file
+echo 'text' | tee [filename] - prints text and create a newfile and prints in it too
+
+sort [filename] - sort code 
+diff [filename] [filename] - difference b/w two files
+
+ADVANCED COMMANDS:
+
+ssh - (login)connect computer to another comp e.g: having access to keys(pub,priv)
+
+df, df -h   -  tells disk usage
+
+top(tells all processes)
+
+fuser (filesystem)  
+
+free -h   -  tells disk space
+
+nohup - creates a file named nohup.out and add output to it 
+e.g: used for collecting logs in a file
+
+vmstat -virtual memory, tells about RAM
+vmstat -a - tells about RAM, also tell  active & inactive
+
+USER & GROUP/FILES MANAGEMENT:
+
+uname   - which platform we're using
+uptime  - system kabse chal rha h
+date - what's the date
+whoami - system mai loggedin user 
+which - tells location
+id - tells id (uid-userid, gid-groupid, many more...)
+sudo - (superUser do) group which has system root User and it has permission to do anything.
+shutdown - poweroff the system by using sudo (sudo shutdown)
+reboot - restart the system by using sudo
+apt - (application package manager) install packages by using
+ sudo apt install docker.io
+
+sudo useradd -m Arhama -  to add a user in system
+sudo passwd Arhama - to get password for user
+su - to switch users
+exit - to exit user
+sudo userdel Arhama - to delete user
+sudo groupadd devOps - to make a group
+sudo gpasswd -a -m Arhama devOps - to add a user in the group
+sudo gpasswd -M users group - to add multiple users in the group
+sudo groupdel group - to delete a group 
+
+FILE MANAGEMENT COMMANDS :
+file permissions: can see by using ls -l
+drwxr-xr-x = [rwx-User, r-x-Group,  r-x-Other]
+ d->dir,     r->read,     w->write   x->execute
+   agar d nhi h so it means its a file
+
+ 0   -   -   -         0 0 0
+ 1   -   -   x         0 0 1
+ 2   -   w   -         0 1 0
+ 3   -   w   x         0 1 1
+ 4   r   -   -         1 0 0
+ 5   r   -   x         1 0 1
+ 6   r   w   -         1 1 0
+ 7   r   w   x         1 1 1
+
+using binary number: 0,1 (0 is -), (1 is r,w,x)
+
+chmod 777 [filename] - change modificiation to rwx(777)
+
+umask - bydefault file ko kya permission  dena h
+e.g: 0022 r,rx,rx
+
+chown - change ownership/user of file/folder by using sudo chown 
+e.g: User Group , pc pc
+
+chgrp - change group of file/folder by using sudo chgrp 
+e.g: User Group , pc pc 
+
+FILE TRANSFER COMMANDS :
+
+zip -r [Newfilename] [files which are going to be zip] - compress krna bht sari files ko aik big file mai.
+unzip [filename] - to unzip files
+
+tar -cvzf [filename].tar.gz [folder]   - to zip/compress file
+tar -xvzf [filename].tar.gz [folder]   - to Unzip/extract file
+
+(secure copy)
+scp -i privkey src.file destination
+ 2 alag systems se copy krna files (server se file ko local/remote pr copy krna)
+
+rsync -e 'ssh -i privkey -avz [localfolder] [remotefolder] destination' - to sync files of 2 systems
+
+NETWORKING COMMANDS:
+ping - tells if data is being transfer/receive or tells connection
+ net-tools:
+netstat - system pr jitne active internet connections h (tcp= transmission control protocol, jitna bhi internet use krte h ).
+ifconfig - shows network interface that are connected (NIC=
+network interface card is used to connect to internet)
+ traceroute - shows Ip adresses that hop b/w source & destination
+  for e.g:  we did traceroute youtube.com, the req went to ISP(internet service provider) then to(DNS)domain net system then hop to servers then yotube and after that yotube.com comes to us and it shows in form of IPaddress
+  tracepath - shows ip address path & connection to internet
+  mtr (my trace route) - mixture of  ping & tracepath
+  nslookup [youtube.com] - koi domain active ya work properly kr rha h ya nhi
+  telnet - same work as nslookup and can also add port number 
+  (1 port no. public, 2 port no. private)
+  hostname - computer ka host name  cat/etc/hostname
+ ip(internet protocol) address show - shows ip addresses of comp
+ ss - same as netstat
+ dig - shows domain ip address deep info, by digging
+ whois domain - tells all info of a web(domain)
+ arp(address resolution protocol) - if we want to know mac address
+ifplugstatus(interface) - shows interfaces r working or not
+ wireless tool:iwconfig - (internet of wireless networks) shows servers wireless connections
+
+ IMP NETWORKING  COMMANDS:
+ curl -X GET [data] - used for calling api 
+ curl -X GET [data] | jq - used for printing data in clean way
+ wget [download] - used to download anything from the internet
+ watch - every 2 second jo bhi command chlani h loop mai
+ watch -n  5 top - every 5 second(time change)
+ nmap -v [webname] - scanning the web(network map)
+ route - shows routes in tables format
+
+PRO LINUX COMMANDS:
+1-AWK - use for programming (e.g: count,conditions,loops,print) formatted data, works on records that are structured column by column.  
+    awk '{whatever we want to do}' [filename]
+for e.g (got a data of logs, & want to print so we can write:
+awk '{print}' [filename],  
+awk '{print $1}' [filename]->this will print 1 column of file,   awk '{print $1,$2}' [filename]->this will print 1,2column of file,awk '/INFO/ {print}' [filename]-> this will filter out only those lines which have INFO /filter/,
+awk '/INFO/ {print}' [filename] > [newfilename]-> this will send all INFO(filtered part) in new file,
+awk '/INFO/ {count++} END {print count}' [filename]-> this will count how many times INFO has came,
+awk 'NR >=2 && NR <=10 {print}' [filename]-> when we want specific rows, e.g: rows greater than 2 and less than 10)
+
+2-SED - use for programming, use to edit data, works on records line by line(structure,nonstructure,any).
+  sed -n 'expression' [filename]
+(sed -n '/INFO/p' [filename]-> will print all the info, 
+sed 's/INFO/Log/g' [filename]-> will replace INFOword with Log globally,
+sed -n -e  '/INFO/=' [filename]->will show line number which has INFO and -e is used for expression
+sed -n -e  '/INFO/=' -e '/INFO/p' [filename]->show line number as well as row
+sed  '1,10 s/INFO/LOG/g' [filename]->will replace INFO with LOG for the first 10 lines)
+
+3-GREP - Global Regular Expression Print
+grep INFO [filename]->will print all INFO present in the file
+grep -i info [filename]->it's casesensitive(-i) mean even if we write in lowercase it finds all info.
+grep -i -c INFO [filename]->will find the count(-c) of INFO
+ps aux -> all processes of our system
+ps aux | grep pc -> will show only pc processes
+ps aux | grep pc | awk '{print $2}'->it will print the 2 column of pc processes
+
+LINUX VOLUME MANAGEMENT: (storage)
+root volume ->by default is 8 GB
+aws ec2-> helps in making server
+aws ebs-> helps in making volume, these EBS volumes(storage) are attached with EC2 
+lsblk (list the blocks) -> which volumes are attached (sdd root)
+df -h -> kitni disk space free hai and shows storage
+
+Process: we make volumes through EBS and click on actions then attach volume to instance and after that if we want to make volume useable we have to convert it into physical volume for e.g: we made 3 volumes of 10gb,12gb,14gb and combine them & make a Volume group(total 36gb after combining) and take small slices from this group known as logical volume. All these 3 pvs->vgs->lvs are managed by lvm and then we mount it.
+ lvm(logic volume manager): whenever we want to use lvm we have to be the root user by using  " sudo su "
+
+LOGICAL MOUNT: we make it
+
+ pvcreate /dev/1Vol /dev/2Vol /dev/3Vol-> creating physical volume
+ lvm pvs -> show available physical volume
+ pvdisplay ->info of physical volume
+
+ vgcreate VOL_GRP /dev/1Vol /dev/2Vol -> creating volume group (22gb)
+ lvm vgs -> show available volume group
+ vgdisplay ->info of volume group
+
+ lvcreate -L 10GB -n VOL_LV VOL_GRP -> creating logical volume
+(in this we're creating -L a 10gb volume and named -n it VOL_LV through VOL_GRP)
+lvm lvs -> show available logical volume
+lvdisplay ->info of logical volume
+
+attach: attach se disk mai volume/block add hoti hai
+
+mount: mount se volume/block ko useable banate hai
+first, mkdir /mount/VOL_LV_MOUNT , 
+then make a filesystem, mkfs.ext4 /dev/VOL_GRP/VOL_LV
+then mount  /dev/VOL_GRP/VOL_LV   /mount/VOL_LV_MOUNT
+
+lvextend -L +5G /dev/VOL_GRP/VOL_LV -> to add more gb in logical volume for e.g, we made volume 10gb and by doing this we extends it by +5 so it become 15
+
+umount - unmounting file
+
+DISK MOUNT: we don't make it, it's already made for us
+agr directly bana howa koi volume hai so we can do mount it by:
+first, mkdir /mount/DISK_MOUNT , 
+then make a filesystem mkfs -t ext4 /dev/3Vol
+then mount  /dev/3Vol    /mount/DISK_MOUNT
